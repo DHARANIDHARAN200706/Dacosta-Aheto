@@ -1,0 +1,40 @@
+.foundation-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface-alt);
+  padding: 8rem 0;
+}
+
+.foundation-split {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .foundation-split {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.foundation-text {
+  flex: 1;
+}
+
+.foundation-cards-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.max-w-xl {
+  max-width: 36rem;
+}
+
+.text-left {
+  text-align: left;
+}

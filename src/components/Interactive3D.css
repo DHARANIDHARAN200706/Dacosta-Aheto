@@ -1,0 +1,149 @@
+.interactive-card {
+  width: 100%;
+  min-height: 600px; /* h-[600px] */
+  background-color: #0F172A; /* Requested background */
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(15, 76, 129, 0.3); /* border-blue-900/30 */
+  box-shadow: var(--shadow-xl);
+}
+
+.interactive-spotlight {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  height: 169%;
+  width: 138%;
+  opacity: 0;
+  animation: spotlight 2s ease forwards;
+  top: -10rem;
+  left: 0;
+}
+
+@media (min-width: 768px) {
+  .interactive-spotlight {
+    width: 84%;
+    left: 15rem;
+    top: -5rem;
+  }
+}
+
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.interactive-content {
+  display: flex;
+  flex-direction: column; /* Mobile stack */
+  height: 100%;
+  position: relative;
+}
+
+@media (min-width: 992px) { /* Desktop split */
+  .interactive-content {
+    flex-direction: row;
+  }
+}
+
+.interactive-text {
+  flex: 1;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  .interactive-text {
+    padding: 3rem;
+  }
+}
+
+.interactive-title.educational-title {
+  font-family: var(--font-body);
+  font-size: clamp(2.5rem, 5vw, 4rem); /* text-5xl md:text-6xl */
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  /* bg-gradient-to-b from-white to-blue-200 */
+  background-image: linear-gradient(to bottom, #ffffff, #bfdbfe);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.interactive-desc.educational-desc {
+  color: #cbd5e1; /* text-slate-300 */
+  font-size: 1.125rem; /* text-lg */
+  line-height: 1.8; /* leading-relaxed */
+  max-width: 36rem; /* max-w-xl */
+}
+
+.interactive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.mt-8 {
+  margin-top: 2rem;
+}
+
+.btn-gold {
+  background-color: #F4B400; /* Accent Gold */
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.btn-gold:hover {
+  background-color: #d49d00;
+  color: #0F172A;
+}
+
+.btn-outline-white {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.btn-outline-white:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.interactive-spline {
+  flex: 1.2; /* Desktop text left, 3D right 60/40 split approximation */
+  position: relative;
+  min-height: 400px;
+}
+
+@media (min-width: 992px) {
+  .interactive-spline {
+    min-height: auto;
+  }
+}
+
+.spline-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.spline-loading {
+  color: white;
+  font-family: var(--font-body);
+}
+
+.z-10 {
+  z-index: 10;
+}

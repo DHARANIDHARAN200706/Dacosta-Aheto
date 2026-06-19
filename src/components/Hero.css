@@ -1,0 +1,133 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 5rem;
+  overflow: hidden;
+  background-color: var(--color-background);
+  /* Simulate map background watermark */
+  background-image: radial-gradient(circle at 70% 50%, rgba(245, 158, 11, 0.03) 0%, transparent 60%);
+}
+
+.hero-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: auto; /* allow void animation interaction */
+}
+
+.dot {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.dot-blue { width: 8px; height: 8px; background-color: #3b82f6; }
+.dot-green { width: 12px; height: 12px; background-color: #10b981; }
+.dot-orange { width: 16px; height: 16px; background-color: var(--color-accent); }
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .hero-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 500px;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 992px) {
+  .hero-content {
+    margin-bottom: 0;
+    padding-right: 2rem;
+  }
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 6vw, 5rem);
+  color: var(--color-primary);
+  margin-bottom: 1.5rem;
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 2.5rem;
+  max-width: 350px;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-lg {
+  padding: 1rem 2.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.hero-image-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.hero-image-mask {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 4/3;
+  /* Complex blob shape mimicking the map/blob in the design */
+  clip-path: path('M188.5,14.5 C312.5,-30.5 450.5,16.5 565.5,84.5 C680.5,152.5 810.5,230.5 765.5,338.5 C720.5,446.5 500.5,584.5 350.5,568.5 C200.5,552.5 152.5,434.5 84.5,322.5 C16.5,210.5 64.5,59.5 188.5,14.5 Z');
+  background-color: var(--color-surface-alt);
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Fallback if clip-path path is not fully supported or scales weirdly */
+@media (max-width: 768px) {
+  .hero-image-mask {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    clip-path: none;
+  }
+}
+@media (min-width: 769px) {
+  .hero-image-mask {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    clip-path: none; /* Using border-radius blob is often safer and scales better than fixed path */
+    animation: blob-morph 8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes blob-morph {
+  0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}

@@ -1,0 +1,197 @@
+.bfc-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 2rem 1rem;
+  position: relative;
+  z-index: 20;
+}
+
+.bfc-layout-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 90rem;
+  min-height: 400px;
+}
+
+.bfc-fan-layout {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 80rem;
+}
+
+.bfc-fan-card {
+  position: absolute;
+  display: block;
+  cursor: pointer;
+  width: 280px;
+  height: 400px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--color-surface);
+  transform-origin: center bottom;
+}
+
+@media (max-width: 768px) {
+  .bfc-fan-card {
+    width: 220px;
+    height: 320px;
+  }
+}
+
+.bfc-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bfc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 10;
+}
+
+.bfc-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 100%);
+  z-index: 15;
+  transition: background 0.3s;
+}
+
+.bfc-fan-card:hover .bfc-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.2) 100%);
+}
+
+.bfc-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem;
+  z-index: 20;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bfc-category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.bfc-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.bfc-read-more {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  margin-top: 0.5rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s;
+}
+
+.bfc-fan-card.hovered-card .bfc-read-more {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bfc-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  z-index: 30;
+}
+
+.bfc-arrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,0.1);
+  background: rgba(0,0,0,0.05);
+  backdrop-filter: blur(16px);
+  color: rgba(0,0,0,0.4);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.dark .bfc-arrow {
+  border-color: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.55);
+}
+
+.bfc-arrow:hover {
+  border-color: rgba(0,0,0,0.25);
+  color: rgba(0,0,0,0.7);
+}
+
+.dark .bfc-arrow:hover {
+  border-color: rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.8);
+}
+
+.bfc-arrow svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  z-index: 2;
+}
+
+.bfc-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bfc-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.15);
+  transition: all 0.3s;
+}
+
+.dark .bfc-dot {
+  background: rgba(255,255,255,0.15);
+}
+
+.bfc-dot.active {
+  background: rgba(0,0,0,0.7);
+  transform: scale(1.3);
+}
+
+.dark .bfc-dot.active {
+  background: rgba(255,255,255,0.8);
+}

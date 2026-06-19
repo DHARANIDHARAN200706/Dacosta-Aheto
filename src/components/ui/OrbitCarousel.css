@@ -1,0 +1,214 @@
+.oc-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  position: relative;
+  min-height: 400px;
+  background-color: var(--color-surface);
+  transition: background-color 0.3s;
+}
+
+.dark .oc-container {
+  background-color: #000000;
+}
+
+.oc-orbit-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oc-center-card {
+  z-index: 10;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-xl);
+  border-radius: var(--radius-xl);
+  padding: 16px;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(8px);
+}
+
+.dark .oc-center-card {
+  background-color: rgba(17, 24, 39, 0.95);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  border-color: #1f2937;
+}
+
+.oc-card-xs { width: 144px; }
+.oc-card-sm { width: 160px; }
+.oc-card-md { width: 176px; }
+.oc-card-lg { width: 208px; padding: 24px; }
+
+.oc-avatar {
+  border-radius: 50%;
+  margin-left: auto;
+  margin-right: auto;
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+  border: 4px solid var(--color-surface);
+}
+
+.dark .oc-avatar {
+  border-color: #000000;
+}
+
+.oc-avatar-xs { width: 48px; height: 48px; margin-top: -32px; }
+.oc-avatar-sm { width: 56px; height: 56px; margin-top: -36px; }
+.oc-avatar-md { width: 64px; height: 64px; margin-top: -40px; }
+.oc-avatar-lg { width: 80px; height: 80px; margin-top: -48px; }
+
+.oc-name {
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.dark .oc-name {
+  color: #ffffff;
+}
+
+.oc-card-xs .oc-name { font-size: 0.875rem; }
+.oc-card-sm .oc-name { font-size: 1rem; }
+.oc-card-md .oc-name { font-size: 1rem; }
+.oc-card-lg .oc-name { font-size: 1.125rem; }
+
+.oc-role, .oc-email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.oc-role {
+  color: var(--color-text-muted);
+}
+
+.oc-email {
+  color: var(--color-text-light);
+  margin-top: 2px;
+}
+
+.oc-icon {
+  margin-right: 4px;
+}
+
+.oc-card-xs .oc-role, .oc-card-xs .oc-email,
+.oc-card-sm .oc-role, .oc-card-sm .oc-email { font-size: 0.75rem; }
+.oc-card-md .oc-role { font-size: 0.875rem; }
+.oc-card-md .oc-email { font-size: 0.75rem; }
+.oc-card-lg .oc-role { font-size: 0.875rem; }
+.oc-card-lg .oc-email { font-size: 0.75rem; }
+
+.oc-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.oc-nav-btn {
+  padding: 6px;
+  border-radius: 50%;
+  background-color: #f3f4f6;
+  color: #374151;
+  transition: background-color 0.2s;
+}
+
+.oc-nav-btn:hover {
+  background-color: #e5e7eb;
+}
+
+.dark .oc-nav-btn {
+  background-color: #111827;
+  color: #d1d5db;
+}
+
+.dark .oc-nav-btn:hover {
+  background-color: #1f2937;
+}
+
+/* Orbiting items */
+.oc-orbit-item {
+  position: absolute;
+}
+
+.oc-orbit-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid #d1d5db;
+}
+
+.dark .oc-orbit-img {
+  border-color: #4b5563;
+}
+
+.oc-orbit-img:hover {
+  border-color: #818cf8;
+}
+
+.dark .oc-orbit-img:hover {
+  border-color: #6366f1;
+}
+
+.oc-orbit-img.active {
+  border: 4px solid #6366f1;
+  box-shadow: var(--shadow-lg);
+}
+
+.dark .oc-orbit-img.active {
+  border-color: #818cf8;
+}
+
+/* Progress dots */
+.oc-progress {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+  gap: 8px;
+}
+
+.oc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #d1d5db;
+  transition: background-color 0.2s;
+}
+
+.dark .oc-dot {
+  background-color: #4b5563;
+}
+
+.oc-dot.active {
+  background-color: #4f46e5;
+}
+
+.dark .oc-dot.active {
+  background-color: #818cf8;
+}
+
+/* Override AnimatedButton specifically for this card since it's tiny */
+.oc-connect-btn.animated-expand-btn {
+  height: 32px !important;
+  width: 32px !important;
+}
+
+.oc-connect-btn.animated-expand-btn:hover {
+  width: 100px !important;
+}
+
+.oc-connect-btn .animated-expand-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.oc-connect-btn .animated-expand-icon {
+  right: 8px;
+}

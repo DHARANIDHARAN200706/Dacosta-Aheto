@@ -1,0 +1,145 @@
+.liquid-svg-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.btn-liquid {
+  appearance: none;
+  border: none;
+  background: transparent;
+  position: relative;
+  isolate: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 400ms cubic-bezier(1, 0, 0.4, 1);
+  letter-spacing: -0.025em;
+  
+  --glass-reflex-light: 1;
+  --glass-reflex-dark: 1;
+  --glass-color: rgba(255, 255, 255, 0.05);
+  --text-color: var(--color-text);
+}
+
+/* Base Light Mode Setup */
+.btn-liquid {
+  --glass-reflex-light: 1;
+  --glass-reflex-dark: 1;
+}
+
+.dark .btn-liquid {
+  --text-color: #fff;
+  --glass-reflex-dark: 0.5; /* reduce dark shadows in dark mode */
+}
+
+/* VARIANTS */
+.btn-liquid-variant-primary {
+  --glass-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  --text-color: var(--color-primary);
+}
+.btn-liquid-variant-gold {
+  --glass-color: rgba(212, 175, 55, 0.15);
+  --text-color: #D4AF37;
+}
+.btn-liquid-variant-whatsapp {
+  --glass-color: rgba(37, 211, 102, 0.15);
+  --text-color: #128C7E;
+}
+.dark .btn-liquid-variant-whatsapp {
+  --text-color: #25D366;
+}
+.btn-liquid-variant-accent {
+  --glass-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  --text-color: var(--color-accent);
+}
+.btn-liquid-variant-accent-filled {
+  --glass-color: color-mix(in srgb, var(--color-accent) 75%, transparent);
+  --text-color: #ffffff;
+}
+.btn-liquid-variant-outline {
+  --glass-color: rgba(0, 0, 0, 0.03);
+  --text-color: var(--color-text);
+}
+.dark .btn-liquid-variant-outline {
+  --glass-color: rgba(255, 255, 255, 0.05);
+  --text-color: #fff;
+}
+
+.btn-liquid-lens {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  border-radius: inherit;
+  pointer-events: none;
+  background-color: var(--glass-color);
+  backdrop-filter: blur(8px) var(--filter-id) saturate(150%);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  
+  box-shadow: 
+    inset 0 0 0 1px color-mix(in srgb, white calc(var(--glass-reflex-light) * 20%), transparent),
+    inset 1.8px 3px 0px -2px color-mix(in srgb, white calc(var(--glass-reflex-light) * 70%), transparent), 
+    inset -2px -2px 0px -2px color-mix(in srgb, white calc(var(--glass-reflex-light) * 60%), transparent), 
+    inset -3px -8px 1px -6px color-mix(in srgb, white calc(var(--glass-reflex-light) * 40%), transparent), 
+    inset -0.3px -1px 4px 0px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 8%), transparent), 
+    inset -1.5px 2.5px 0px -2px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 15%), transparent), 
+    inset 0px 3px 4px -2px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 15%), transparent), 
+    inset 2px -6.5px 1px -4px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 8%), transparent), 
+    0px 1px 5px 0px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 8%), transparent), 
+    0px 6px 16px 0px color-mix(in srgb, black calc(var(--glass-reflex-dark) * 6%), transparent);
+    
+  transition: background-color 400ms cubic-bezier(1, 0, 0.4, 1), box-shadow 400ms cubic-bezier(1, 0, 0.4, 1);
+}
+
+.btn-liquid-text {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  user-select: none;
+  color: var(--text-color);
+  text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+  transition: color 400ms cubic-bezier(1, 0, 0.4, 1);
+}
+
+.dark .btn-liquid-text {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.btn-liquid-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-liquid:hover .btn-liquid-icon {
+  transform: translateX(4px);
+}
+
+@media (hover: hover) {
+  .btn-liquid:hover {
+    transform: scale(1.03);
+  }
+}
+
+.btn-liquid:active {
+  transform: scale(0.96);
+}
+
+/* Backwards compatibility for explicit w-full on buttons */
+.w-full {
+  width: 100%;
+}

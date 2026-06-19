@@ -1,0 +1,70 @@
+.featured-campaigns-section {
+  padding: 100px 0;
+  position: relative;
+  background: var(--bg-color);
+  overflow: hidden;
+}
+
+.campaign-cards-container {
+  position: relative;
+  display: flex;
+  height: 500px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.campaign-cards-wrapper {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  max-width: 1200px;
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+}
+
+.campaign-card-positioned {
+  position: absolute;
+  top: 10%;
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card-left-back {
+  transform: rotate(-8deg) translateX(-35%) translateY(10%);
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.card-center-front {
+  transform: rotate(0deg) translateY(-5%);
+  z-index: 20;
+  opacity: 1;
+}
+
+.card-right-back {
+  transform: rotate(8deg) translateX(35%) translateY(10%);
+  z-index: 10;
+  opacity: 0.7;
+}
+
+/* Make it responsive */
+@media (max-width: 768px) {
+  .campaign-cards-container {
+    height: 400px;
+  }
+
+  .campaign-card-positioned {
+    max-width: 300px;
+    top: 5%;
+  }
+
+  .card-left-back {
+    transform: rotate(-5deg) translateX(-20%) translateY(5%);
+  }
+
+  .card-right-back {
+    transform: rotate(5deg) translateX(20%) translateY(5%);
+  }
+}

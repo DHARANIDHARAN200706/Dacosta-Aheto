@@ -1,0 +1,44 @@
+.sticky-eyes-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none; /* so they don't block clicks underneath */
+}
+
+.eyes-wrapper {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.eye-outer {
+  position: relative;
+  background-color: white;
+  border: 2px solid black;
+  border-radius: 50%;
+  height: 1.75rem; 
+  width: 1.75rem; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.eye-pupil {
+  position: absolute;
+  background-color: black;
+  border-radius: 50%;
+  height: 0.75rem; 
+  width: 0.75rem; 
+  transition: transform 10ms ease-out; 
+}
+
+.eye-catchlight {
+  width: 0.2rem; 
+  height: 0.2rem; 
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 0.1rem;
+  right: 0.1rem;
+}
